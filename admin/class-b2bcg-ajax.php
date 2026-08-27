@@ -15,18 +15,18 @@ class B2BCG_Ajax {
 	public static function handle_generate(): void {
 		// 1. Verify nonce.
 		if ( ! check_ajax_referer( 'b2bcg_generate', 'nonce', false ) ) {
-			wp_send_json_error( [ 'message' => __( 'Security check failed.', 'b2b-content-gen' ) ], 403 );
+			wp_send_json_error( [ 'message' => __( 'Security check failed.', 'b2b-content-generator' ) ], 403 );
 		}
 
 		// 2. Capability check.
 		if ( ! current_user_can( 'edit_products' ) ) {
-			wp_send_json_error( [ 'message' => __( 'You do not have permission to do this.', 'b2b-content-gen' ) ], 403 );
+			wp_send_json_error( [ 'message' => __( 'You do not have permission to do this.', 'b2b-content-generator' ) ], 403 );
 		}
 
 		// 3. Validate and sanitize input.
 		$product_id = isset( $_POST['product_id'] ) ? absint( $_POST['product_id'] ) : 0;
 		if ( ! $product_id ) {
-			wp_send_json_error( [ 'message' => __( 'Invalid product ID.', 'b2b-content-gen' ) ] );
+			wp_send_json_error( [ 'message' => __( 'Invalid product ID.', 'b2b-content-generator' ) ] );
 		}
 
 		$options = [
@@ -38,7 +38,7 @@ class B2BCG_Ajax {
 		];
 
 		if ( ! $options['generate_desc'] && ! $options['generate_excerpt'] && ! $options['generate_seo'] ) {
-			wp_send_json_error( [ 'message' => __( 'Please select at least one content type to generate.', 'b2b-content-gen' ) ] );
+			wp_send_json_error( [ 'message' => __( 'Please select at least one content type to generate.', 'b2b-content-generator' ) ] );
 		}
 
 		// 4. Collect product data.

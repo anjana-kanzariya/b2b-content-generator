@@ -54,10 +54,10 @@
 			var data  = response.data;
 			var html  = '';
 			var labels = {
-				description:     'Full Description',
-				excerpt:         'Short Excerpt',
-				seo_title:       'SEO Title',
-				seo_description: 'SEO Description',
+				description:     b2bcgData.i18n.fieldDescription,
+				excerpt:         b2bcgData.i18n.fieldExcerpt,
+				seo_title:       b2bcgData.i18n.fieldSeoTitle,
+				seo_description: b2bcgData.i18n.fieldSeoDescription,
 			};
 
 			$.each( data, function ( key, value ) {
@@ -76,7 +76,7 @@
 			}
 		} )
 		.fail( function () {
-			showError( $error, b2bcgData.i18n.error + 'Request failed. Check your connection.' );
+			showError( $error, b2bcgData.i18n.error + b2bcgData.i18n.requestFailed );
 		} )
 		.always( function () {
 			$btn.text( b2bcgData.i18n.generate ).removeClass( 'loading' ).prop( 'disabled', false );
@@ -132,9 +132,9 @@
 		}
 
 		// Visual feedback
-		$( this ).text( '✓ Applied' ).prop( 'disabled', true );
+		$( this ).text( b2bcgData.i18n.applied ).prop( 'disabled', true );
 		setTimeout( function () {
-			$( '.b2bcg-apply' ).text( 'Apply to product' ).prop( 'disabled', false );
+			$( '.b2bcg-apply' ).text( b2bcgData.i18n.applyToProduct ).prop( 'disabled', false );
 		}, 2000 );
 	} );
 

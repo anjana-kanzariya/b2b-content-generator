@@ -17,7 +17,7 @@ class B2BCG_Product_Data {
 		$product = wc_get_product( $product_id );
 
 		if ( ! $product instanceof WC_Product ) {
-			return new WP_Error( 'invalid_product', __( 'Product not found.', 'b2b-content-gen' ) );
+			return new WP_Error( 'invalid_product', __( 'Product not found.', 'b2b-content-generator' ) );
 		}
 
 		$data = [

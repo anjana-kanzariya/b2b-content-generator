@@ -23,7 +23,7 @@ class B2BCG_API_Handler {
 				'missing_api_key',
 				sprintf(
 					/* translators: %s: provider name */
-					__( 'No API key configured for provider: %s', 'b2b-content-gen' ),
+					__( 'No API key configured for provider: %s', 'b2b-content-generator' ),
 					$provider
 				)
 			);
@@ -177,7 +177,7 @@ class B2BCG_API_Handler {
 		$json = json_decode( $raw, true );
 
 		if ( $code !== 200 ) {
-			$message = $json['error']['message'] ?? $json['message'] ?? __( 'Unknown API error.', 'b2b-content-gen' );
+			$message = $json['error']['message'] ?? $json['message'] ?? __( 'Unknown API error.', 'b2b-content-generator' );
 			return new WP_Error( 'api_error_' . $code, esc_html( $message ) );
 		}
 
@@ -198,7 +198,7 @@ class B2BCG_API_Handler {
 		if ( json_last_error() !== JSON_ERROR_NONE || ! is_array( $decoded ) ) {
 			return new WP_Error(
 				'json_parse_error',
-				__( 'AI returned an unexpected response format. Please try again.', 'b2b-content-gen' )
+				__( 'AI returned an unexpected response format. Please try again.', 'b2b-content-generator' )
 			);
 		}
 
