@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 <div class="b2bcg-metabox">
     <p class="b2bcg-hint">
         <?php esc_html_e( 'Generates content from this product\'s existing data — name, categories, attributes, and custom fields.', 'b2b-content-gen' ); ?>

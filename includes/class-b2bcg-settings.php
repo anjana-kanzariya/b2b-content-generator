@@ -108,6 +108,6 @@ class B2BCG_Settings {
 	}
 
 	private static function secret(): string {
-		return defined( 'AUTH_KEY' ) ? AUTH_KEY : 'b2bcg_fallback_key_change_me';
+		return defined( 'AUTH_KEY' ) ? AUTH_KEY : wp_salt();
 	}
 }

@@ -63,7 +63,7 @@
 			$.each( data, function ( key, value ) {
 				if ( value ) {
 					html += '<div class="b2bcg-field" data-field="' + escAttr( key ) + '">'
-						+ '<strong>' + ( labels[ key ] || key ) + '</strong>'
+						+ '<strong>' + escAttr( labels[ key ] || key ) + '</strong>'
 						+ '<p>' + stripTags( value ) + '</p>'
 						+ '</div>';
 				}
