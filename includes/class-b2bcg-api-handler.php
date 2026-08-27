@@ -110,9 +110,10 @@ class B2BCG_API_Handler {
 			],
 		];
 
-		$url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-pro:generateContent?key=' . $key;
+		$url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-pro:generateContent';
 
-		$response = self::post( $url, $body, [] );
+		// Sent as a header rather than a query parameter so the key never ends up in server/proxy access logs.
+		$response = self::post( $url, $body, [ 'x-goog-api-key' => $key ] );
 
 		if ( is_wp_error( $response ) ) return $response;
 
@@ -185,8 +186,18 @@ class B2BCG_API_Handler {
 	}
 
 	/**
+	 * Fields the AI response is allowed to contain. Anything else is discarded — the
+	 * response is untrusted model output and its keys are rendered directly in wp-admin,
+	 * so an unexpected key must never reach the browser unsanitized.
+	 *
+	 * @var string[]
+	 */
+	private const ALLOWED_RESULT_KEYS = [ 'description', 'excerpt', 'seo_title', 'seo_description' ];
+
+	/**
 	 * Strip any accidental markdown fences and decode JSON.
 	 *
+	 * @param  string $raw  Raw response body from the AI provider.
 	 * @return array|WP_Error
 	 */
 	private static function parse_json( string $raw ) {
@@ -202,7 +213,8 @@ class B2BCG_API_Handler {
 			);
 		}
 
-		// Sanitize all returned values.
-		return array_map( 'wp_kses_post', $decoded );
+		// Discard anything outside the known field set, then sanitize the remaining values.
+		$allowed = array_intersect_key( $decoded, array_flip( self::ALLOWED_RESULT_KEYS ) );
+		return array_map( 'wp_kses_post', $allowed );
 	}
 }

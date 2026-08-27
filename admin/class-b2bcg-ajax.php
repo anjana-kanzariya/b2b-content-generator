@@ -34,7 +34,7 @@ class B2BCG_Ajax {
 			'generate_excerpt' => ! empty( $_POST['generate_excerpt'] ),
 			'generate_seo'     => ! empty( $_POST['generate_seo'] ),
 			'tone'             => sanitize_key( $_POST['tone'] ?? B2BCG_Settings::get( 'tone', 'professional' ) ),
-			'audience'         => sanitize_text_field( $_POST['audience'] ?? B2BCG_Settings::get( 'audience', '' ) ),
+			'audience'         => isset( $_POST['audience'] ) ? sanitize_text_field( wp_unslash( $_POST['audience'] ) ) : B2BCG_Settings::get( 'audience', '' ),
 		];
 
 		if ( ! $options['generate_desc'] && ! $options['generate_excerpt'] && ! $options['generate_seo'] ) {
