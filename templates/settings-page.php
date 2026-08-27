@@ -1,4 +1,12 @@
-<?php defined( 'ABSPATH' ) || exit; ?>
+<?php
+/**
+ * Renders the plugin settings page (AI provider, API keys, content defaults).
+ *
+ * @package B2B_Content_Generator
+ */
+
+defined( 'ABSPATH' ) || exit;
+?>
 
 <div class="wrap b2bcg-settings-wrap">
 	<h1><?php esc_html_e( 'B2B AI Content Generator — Settings', 'b2b-content-gen' ); ?></h1>
@@ -22,19 +30,19 @@
 					<td>
 						<select name="<?php echo esc_attr( B2BCG_Settings::OPTION_KEY ); ?>[provider]" id="b2bcg_provider">
 							<?php
-							$current = B2BCG_Settings::get( 'provider', 'openai' );
-							$providers = [
-								'openai'      => 'OpenAI (GPT-4o)',
-								'claude'      => 'Anthropic (Claude)',
-								'gemini'      => 'Google (Gemini 1.5 Pro)',
-								'openrouter'  => 'OpenRouter (any model)',
-							];
-							foreach ( $providers as $value => $label ) {
+							$b2bcg_current   = B2BCG_Settings::get( 'provider', 'openai' );
+							$b2bcg_providers = array(
+								'openai'     => 'OpenAI (GPT-4o)',
+								'claude'     => 'Anthropic (Claude)',
+								'gemini'     => 'Google (Gemini 1.5 Pro)',
+								'openrouter' => 'OpenRouter (any model)',
+							);
+							foreach ( $b2bcg_providers as $b2bcg_value => $b2bcg_label ) {
 								printf(
 									'<option value="%s" %s>%s</option>',
-									esc_attr( $value ),
-									selected( $current, $value, false ),
-									esc_html( $label )
+									esc_attr( $b2bcg_value ),
+									selected( $b2bcg_current, $b2bcg_value, false ),
+									esc_html( $b2bcg_label )
 								);
 							}
 							?>
@@ -42,20 +50,27 @@
 					</td>
 				</tr>
 
-				<?php foreach ( [ 'openai' => 'OpenAI', 'claude' => 'Claude', 'gemini' => 'Gemini', 'openrouter' => 'OpenRouter' ] as $prov => $label ) : ?>
-				<tr class="b2bcg-key-row" data-provider="<?php echo esc_attr( $prov ); ?>">
+				<?php
+				foreach ( array(
+					'openai'     => 'OpenAI',
+					'claude'     => 'Claude',
+					'gemini'     => 'Gemini',
+					'openrouter' => 'OpenRouter',
+				) as $b2bcg_prov => $b2bcg_label ) :
+					?>
+				<tr class="b2bcg-key-row" data-provider="<?php echo esc_attr( $b2bcg_prov ); ?>">
 					<th scope="row">
-						<label for="b2bcg_key_<?php echo esc_attr( $prov ); ?>">
+						<label for="b2bcg_key_<?php echo esc_attr( $b2bcg_prov ); ?>">
 							<?php
 							/* translators: %s: provider label */
-							printf( esc_html__( '%s API Key', 'b2b-content-gen' ), esc_html( $label ) );
+							printf( esc_html__( '%s API Key', 'b2b-content-gen' ), esc_html( $b2bcg_label ) );
 							?>
 						</label>
 					</th>
 					<td>
 						<input type="password"
-							id="b2bcg_key_<?php echo esc_attr( $prov ); ?>"
-							name="<?php echo esc_attr( B2BCG_Settings::OPTION_KEY ); ?>[api_key_<?php echo esc_attr( $prov ); ?>]"
+							id="b2bcg_key_<?php echo esc_attr( $b2bcg_prov ); ?>"
+							name="<?php echo esc_attr( B2BCG_Settings::OPTION_KEY ); ?>[api_key_<?php echo esc_attr( $b2bcg_prov ); ?>]"
 							class="regular-text"
 							autocomplete="new-password"
 							placeholder="<?php esc_attr_e( 'Leave blank to keep existing key', 'b2b-content-gen' ); ?>">
@@ -92,19 +107,19 @@
 					<th scope="row"><?php esc_html_e( 'Generate by default', 'b2b-content-gen' ); ?></th>
 					<td>
 						<?php
-						$checks = [
+						$b2bcg_checks = array(
 							'generate_desc'    => __( 'Full product description', 'b2b-content-gen' ),
 							'generate_excerpt' => __( 'Short excerpt', 'b2b-content-gen' ),
 							'generate_seo'     => __( 'SEO title & meta description', 'b2b-content-gen' ),
-						];
-						foreach ( $checks as $key => $label ) :
-						?>
+						);
+						foreach ( $b2bcg_checks as $b2bcg_key => $b2bcg_label ) :
+							?>
 						<label>
 							<input type="checkbox"
-								name="<?php echo esc_attr( B2BCG_Settings::OPTION_KEY ); ?>[<?php echo esc_attr( $key ); ?>]"
+								name="<?php echo esc_attr( B2BCG_Settings::OPTION_KEY ); ?>[<?php echo esc_attr( $b2bcg_key ); ?>]"
 								value="1"
-								<?php checked( B2BCG_Settings::get( $key, 1 ) ); ?>>
-							<?php echo esc_html( $label ); ?>
+								<?php checked( B2BCG_Settings::get( $b2bcg_key, 1 ) ); ?>>
+							<?php echo esc_html( $b2bcg_label ); ?>
 						</label><br>
 						<?php endforeach; ?>
 					</td>
@@ -116,19 +131,19 @@
 					<td>
 						<select name="<?php echo esc_attr( B2BCG_Settings::OPTION_KEY ); ?>[tone]" id="b2bcg_tone">
 							<?php
-							$current_tone = B2BCG_Settings::get( 'tone', 'professional' );
-							$tones = [
-								'professional'  => __( 'Professional & authoritative', 'b2b-content-gen' ),
-								'technical'     => __( 'Technical & spec-led', 'b2b-content-gen' ),
-								'consultative'  => __( 'Consultative & solution-focused', 'b2b-content-gen' ),
-								'formal'        => __( 'Formal (regulated industries)', 'b2b-content-gen' ),
-							];
-							foreach ( $tones as $value => $label ) {
+							$b2bcg_current_tone = B2BCG_Settings::get( 'tone', 'professional' );
+							$b2bcg_tones        = array(
+								'professional' => __( 'Professional & authoritative', 'b2b-content-gen' ),
+								'technical'    => __( 'Technical & spec-led', 'b2b-content-gen' ),
+								'consultative' => __( 'Consultative & solution-focused', 'b2b-content-gen' ),
+								'formal'       => __( 'Formal (regulated industries)', 'b2b-content-gen' ),
+							);
+							foreach ( $b2bcg_tones as $b2bcg_value => $b2bcg_label ) {
 								printf(
 									'<option value="%s" %s>%s</option>',
-									esc_attr( $value ),
-									selected( $current_tone, $value, false ),
-									esc_html( $label )
+									esc_attr( $b2bcg_value ),
+									selected( $b2bcg_current_tone, $b2bcg_value, false ),
+									esc_html( $b2bcg_label )
 								);
 							}
 							?>
