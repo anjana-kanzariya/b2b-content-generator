@@ -17,8 +17,8 @@ class B2BCG_Admin {
 	public static function register_menu(): void {
 		add_submenu_page(
 			'woocommerce',
-			__( 'B2B AI Content Generator', 'b2b-content-gen' ),
-			__( 'AI Content Gen', 'b2b-content-gen' ),
+			__( 'B2B AI Content Generator', 'b2b-content-generator' ),
+			__( 'AI Content Gen', 'b2b-content-generator' ),
 			'manage_woocommerce',
 			'b2bcg-settings',
 			[ __CLASS__, 'render_settings_page' ]
@@ -56,10 +56,17 @@ class B2BCG_Admin {
 			'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 			'nonce'   => wp_create_nonce( 'b2bcg_generate' ),
 			'i18n'    => [
-				'generating' => __( 'Generating…', 'b2b-content-gen' ),
-				'generate'   => __( 'Generate B2B Content', 'b2b-content-gen' ),
-				'error'      => __( 'Error: ', 'b2b-content-gen' ),
-				'success'    => __( 'Content generated! Review before saving.', 'b2b-content-gen' ),
+				'generating'      => __( 'Generating…', 'b2b-content-generator' ),
+				'generate'        => __( 'Generate B2B Content', 'b2b-content-generator' ),
+				'error'           => __( 'Error: ', 'b2b-content-generator' ),
+				'success'         => __( 'Content generated! Review before saving.', 'b2b-content-generator' ),
+				'requestFailed'   => __( 'Request failed. Check your connection.', 'b2b-content-generator' ),
+				'applied'         => __( '✓ Applied', 'b2b-content-generator' ),
+				'applyToProduct'  => __( 'Apply to product', 'b2b-content-generator' ),
+				'fieldDescription'    => __( 'Full Description', 'b2b-content-generator' ),
+				'fieldExcerpt'        => __( 'Short Excerpt', 'b2b-content-generator' ),
+				'fieldSeoTitle'       => __( 'SEO Title', 'b2b-content-generator' ),
+				'fieldSeoDescription' => __( 'SEO Description', 'b2b-content-generator' ),
 			],
 		] );
 	}
@@ -67,7 +74,7 @@ class B2BCG_Admin {
 	public static function register_metabox(): void {
 		add_meta_box(
 			'b2bcg_generator',
-			__( '🤖 B2B AI Content Generator', 'b2b-content-gen' ),
+			'🤖 ' . __( 'B2B AI Content Generator', 'b2b-content-generator' ),
 			[ __CLASS__, 'render_metabox' ],
 			'product',
 			'side',
@@ -87,7 +94,7 @@ class B2BCG_Admin {
 
 	public static function render_settings_page(): void {
 		if ( ! current_user_can( 'manage_woocommerce' ) ) {
-			wp_die( esc_html__( 'You do not have permission to access this page.', 'b2b-content-gen' ) );
+			wp_die( esc_html__( 'You do not have permission to access this page.', 'b2b-content-generator' ) );
 		}
 		require_once B2BCG_PLUGIN_DIR . 'templates/settings-page.php';
 	}
@@ -96,7 +103,7 @@ class B2BCG_Admin {
 		$settings_link = sprintf(
 			'<a href="%s">%s</a>',
 			esc_url( admin_url( 'admin.php?page=b2bcg-settings' ) ),
-			esc_html__( 'Settings', 'b2b-content-gen' )
+			esc_html__( 'Settings', 'b2b-content-generator' )
 		);
 		array_unshift( $links, $settings_link );
 		return $links;

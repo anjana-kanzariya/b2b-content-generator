@@ -1,7 +1,7 @@
 <?php defined( 'ABSPATH' ) || exit; ?>
 
 <div class="wrap b2bcg-settings-wrap">
-	<h1><?php esc_html_e( 'B2B AI Content Generator — Settings', 'b2b-content-gen' ); ?></h1>
+	<h1><?php esc_html_e( 'B2B AI Content Generator — Settings', 'b2b-content-generator' ); ?></h1>
 
 	<?php settings_errors( 'b2bcg_settings_group' ); ?>
 
@@ -9,15 +9,15 @@
 		<?php settings_fields( 'b2bcg_settings_group' ); ?>
 
 		<div class="b2bcg-card">
-			<h2><?php esc_html_e( 'AI Provider', 'b2b-content-gen' ); ?></h2>
+			<h2><?php esc_html_e( 'AI Provider', 'b2b-content-generator' ); ?></h2>
 			<p class="description">
-				<?php esc_html_e( 'Your API key is encrypted at rest. It is never sent to the browser.', 'b2b-content-gen' ); ?>
+				<?php esc_html_e( 'Your API key is encrypted at rest. It is never sent to the browser.', 'b2b-content-generator' ); ?>
 			</p>
 
 			<table class="form-table" role="presentation">
 				<tr>
 					<th scope="row">
-						<label for="b2bcg_provider"><?php esc_html_e( 'Provider', 'b2b-content-gen' ); ?></label>
+						<label for="b2bcg_provider"><?php esc_html_e( 'Provider', 'b2b-content-generator' ); ?></label>
 					</th>
 					<td>
 						<select name="<?php echo esc_attr( B2BCG_Settings::OPTION_KEY ); ?>[provider]" id="b2bcg_provider">
@@ -48,7 +48,7 @@
 						<label for="b2bcg_key_<?php echo esc_attr( $prov ); ?>">
 							<?php
 							/* translators: %s: provider label */
-							printf( esc_html__( '%s API Key', 'b2b-content-gen' ), esc_html( $label ) );
+							printf( esc_html__( '%s API Key', 'b2b-content-generator' ), esc_html( $label ) );
 							?>
 						</label>
 					</th>
@@ -58,9 +58,9 @@
 							name="<?php echo esc_attr( B2BCG_Settings::OPTION_KEY ); ?>[api_key_<?php echo esc_attr( $prov ); ?>]"
 							class="regular-text"
 							autocomplete="new-password"
-							placeholder="<?php esc_attr_e( 'Leave blank to keep existing key', 'b2b-content-gen' ); ?>">
+							placeholder="<?php esc_attr_e( 'Leave blank to keep existing key', 'b2b-content-generator' ); ?>">
 						<p class="description">
-							<?php esc_html_e( 'Leave blank to keep the currently saved key.', 'b2b-content-gen' ); ?>
+							<?php esc_html_e( 'Leave blank to keep the currently saved key.', 'b2b-content-generator' ); ?>
 						</p>
 					</td>
 				</tr>
@@ -68,7 +68,7 @@
 
 				<tr id="b2bcg_openrouter_model_row">
 					<th scope="row">
-						<label for="b2bcg_or_model"><?php esc_html_e( 'OpenRouter Model', 'b2b-content-gen' ); ?></label>
+						<label for="b2bcg_or_model"><?php esc_html_e( 'OpenRouter Model', 'b2b-content-generator' ); ?></label>
 					</th>
 					<td>
 						<input type="text"
@@ -78,7 +78,7 @@
 							value="<?php echo esc_attr( B2BCG_Settings::get( 'openrouter_model', 'openai/gpt-4o' ) ); ?>"
 							placeholder="e.g. openai/gpt-4o, anthropic/claude-3-5-sonnet">
 						<p class="description">
-							<?php esc_html_e( 'Any model slug from openrouter.ai/models', 'b2b-content-gen' ); ?>
+							<?php esc_html_e( 'Any model slug from openrouter.ai/models', 'b2b-content-generator' ); ?>
 						</p>
 					</td>
 				</tr>
@@ -86,16 +86,16 @@
 		</div>
 
 		<div class="b2bcg-card">
-			<h2><?php esc_html_e( 'Content Defaults', 'b2b-content-gen' ); ?></h2>
+			<h2><?php esc_html_e( 'Content Defaults', 'b2b-content-generator' ); ?></h2>
 			<table class="form-table" role="presentation">
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Generate by default', 'b2b-content-gen' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Generate by default', 'b2b-content-generator' ); ?></th>
 					<td>
 						<?php
 						$checks = [
-							'generate_desc'    => __( 'Full product description', 'b2b-content-gen' ),
-							'generate_excerpt' => __( 'Short excerpt', 'b2b-content-gen' ),
-							'generate_seo'     => __( 'SEO title & meta description', 'b2b-content-gen' ),
+							'generate_desc'    => __( 'Full product description', 'b2b-content-generator' ),
+							'generate_excerpt' => __( 'Short excerpt', 'b2b-content-generator' ),
+							'generate_seo'     => __( 'SEO title & meta description', 'b2b-content-generator' ),
 						];
 						foreach ( $checks as $key => $label ) :
 						?>
@@ -111,17 +111,17 @@
 				</tr>
 				<tr>
 					<th scope="row">
-						<label for="b2bcg_tone"><?php esc_html_e( 'Default tone', 'b2b-content-gen' ); ?></label>
+						<label for="b2bcg_tone"><?php esc_html_e( 'Default tone', 'b2b-content-generator' ); ?></label>
 					</th>
 					<td>
 						<select name="<?php echo esc_attr( B2BCG_Settings::OPTION_KEY ); ?>[tone]" id="b2bcg_tone">
 							<?php
 							$current_tone = B2BCG_Settings::get( 'tone', 'professional' );
 							$tones = [
-								'professional'  => __( 'Professional & authoritative', 'b2b-content-gen' ),
-								'technical'     => __( 'Technical & spec-led', 'b2b-content-gen' ),
-								'consultative'  => __( 'Consultative & solution-focused', 'b2b-content-gen' ),
-								'formal'        => __( 'Formal (regulated industries)', 'b2b-content-gen' ),
+								'professional'  => __( 'Professional & authoritative', 'b2b-content-generator' ),
+								'technical'     => __( 'Technical & spec-led', 'b2b-content-generator' ),
+								'consultative'  => __( 'Consultative & solution-focused', 'b2b-content-generator' ),
+								'formal'        => __( 'Formal (regulated industries)', 'b2b-content-generator' ),
 							];
 							foreach ( $tones as $value => $label ) {
 								printf(
@@ -137,7 +137,7 @@
 				</tr>
 				<tr>
 					<th scope="row">
-						<label for="b2bcg_audience"><?php esc_html_e( 'Target buyer persona', 'b2b-content-gen' ); ?></label>
+						<label for="b2bcg_audience"><?php esc_html_e( 'Target buyer persona', 'b2b-content-generator' ); ?></label>
 					</th>
 					<td>
 						<input type="text"
@@ -147,7 +147,7 @@
 							value="<?php echo esc_attr( B2BCG_Settings::get( 'audience', '' ) ); ?>"
 							placeholder="e.g. Procurement managers in Norwegian manufacturing SMEs">
 						<p class="description">
-							<?php esc_html_e( 'This is passed to the AI to tailor content for your specific buyer. Optional but recommended.', 'b2b-content-gen' ); ?>
+							<?php esc_html_e( 'This is passed to the AI to tailor content for your specific buyer. Optional but recommended.', 'b2b-content-generator' ); ?>
 						</p>
 					</td>
 				</tr>

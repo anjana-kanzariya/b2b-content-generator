@@ -71,7 +71,7 @@ class B2BCG_Settings {
 		add_settings_error(
 			'b2bcg_settings_group',
 			'settings_saved',
-			__( 'Settings saved.', 'b2b-content-gen' ),
+			__( 'Settings saved.', 'b2b-content-generator' ),
 			'success'
 		);
 

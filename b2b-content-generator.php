@@ -8,7 +8,7 @@
  * Author URI:        https://github.com/anjana-kanzariya
  * License:           GPL-2.0+
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       b2b-content-gen
+ * Text Domain:       b2b-content-generator
  * Domain Path:       /languages
  * Requires at least: 6.0
  * Requires PHP:      7.4
@@ -37,7 +37,7 @@ add_action( 'plugins_loaded', 'b2bcg_check_dependencies' );
 
 function b2bcg_missing_wc_notice(): void {
 	echo '<div class="notice notice-error"><p>'
-		. esc_html__( 'B2B AI Content Generator requires WooCommerce to be installed and active.', 'b2b-content-gen' )
+		. esc_html__( 'B2B AI Content Generator requires WooCommerce to be installed and active.', 'b2b-content-generator' )
 		. '</p></div>';
 }
 
@@ -70,6 +70,6 @@ register_activation_hook( __FILE__, 'b2bcg_activate' );
 function b2bcg_activate(): void {
 	if ( ! class_exists( 'WooCommerce' ) ) {
 		deactivate_plugins( plugin_basename( __FILE__ ) );
-		wp_die( esc_html__( 'B2B AI Content Generator requires WooCommerce. Please install WooCommerce first.', 'b2b-content-gen' ) );
+		wp_die( esc_html__( 'B2B AI Content Generator requires WooCommerce. Please install WooCommerce first.', 'b2b-content-generator' ) );
 	}
 }
