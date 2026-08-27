@@ -18,6 +18,8 @@ class B2BCG_Settings {
 			'b2bcg_settings_group',
 			self::OPTION_KEY,
 			[
+				'type'              => 'array',
+				'default'           => [],
 				'sanitize_callback' => [ __CLASS__, 'sanitize' ],
 			]
 		);
