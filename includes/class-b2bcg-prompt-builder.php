@@ -48,18 +48,16 @@ class B2BCG_Prompt_Builder {
 			? "The primary buyer persona is: {$audience}."
 			: 'The audience is B2B buyers: procurement managers, operations leads, or business owners.';
 
-		return <<<PROMPT
-You are an expert B2B copywriter specialising in WooCommerce product content.
-Your writing is {$tone_desc}. {$audience_line}
-
-Rules:
-- Focus on business value, ROI, efficiency gains, and integration capability.
-- Use industry-appropriate language — avoid consumer-facing fluff.
-- Highlight technical specifications and compatibility where relevant.
-- Never invent specifications not present in the product data.
-- Do not include placeholder text or ask clarifying questions.
-- Respond ONLY with valid JSON. No preamble, no markdown fences.
-PROMPT;
+		return "You are an expert B2B copywriter specialising in WooCommerce product content.\n"
+			. "Your writing is {$tone_desc}. {$audience_line}\n"
+			. "\n"
+			. "Rules:\n"
+			. "- Focus on business value, ROI, efficiency gains, and integration capability.\n"
+			. "- Use industry-appropriate language — avoid consumer-facing fluff.\n"
+			. "- Highlight technical specifications and compatibility where relevant.\n"
+			. "- Never invent specifications not present in the product data.\n"
+			. "- Do not include placeholder text or ask clarifying questions.\n"
+			. '- Respond ONLY with valid JSON. No preamble, no markdown fences.';
 	}
 
 	private static function user_prompt( array $product_data, array $options ): string {
@@ -79,17 +77,15 @@ PROMPT;
 
 		$fields_json = implode( ",\n  ", $requested );
 
-		return <<<PROMPT
-Generate B2B product content for the following WooCommerce product.
-
-PRODUCT DATA:
-{$context}
-
-Respond with a JSON object containing exactly these fields:
-{
-  {$fields_json}
-}
-PROMPT;
+		return "Generate B2B product content for the following WooCommerce product.\n"
+			. "\n"
+			. "PRODUCT DATA:\n"
+			. "{$context}\n"
+			. "\n"
+			. "Respond with a JSON object containing exactly these fields:\n"
+			. "{\n"
+			. "  {$fields_json}\n"
+			. '}';
 	}
 
 	private static function format_product_context( array $d ): string {

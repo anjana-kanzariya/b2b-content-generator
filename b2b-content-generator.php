@@ -3,7 +3,7 @@
  * Plugin Name:       B2B AI Content Generator for WooCommerce
  * Plugin URI:        https://github.com/anjana-kanzariya/b2b-content-generator
  * Description:       Generate B2B-optimised product descriptions, excerpts, and SEO meta using AI — powered by OpenAI, Claude, Gemini, or OpenRouter. Works directly from your existing WooCommerce product data.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Author:            Anjana Kanzariya
  * Author URI:        https://github.com/anjana-kanzariya
  * License:           GPL-2.0+
@@ -12,13 +12,15 @@
  * Domain Path:       /languages
  * Requires at least: 6.0
  * Requires PHP:      7.4
+ * Requires Plugins:  woocommerce
+ * Tested up to:      7.1
  * WC requires at least: 7.0
  * WC tested up to:   9.0
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'B2BCG_VERSION',     '1.0.0' );
+define( 'B2BCG_VERSION',     '1.1.0' );
 define( 'B2BCG_PLUGIN_FILE', __FILE__ );
 define( 'B2BCG_PLUGIN_DIR',  plugin_dir_path( __FILE__ ) );
 define( 'B2BCG_PLUGIN_URL',  plugin_dir_url( __FILE__ ) );
