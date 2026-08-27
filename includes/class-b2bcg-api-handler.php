@@ -1,4 +1,10 @@
 <?php
+/**
+ * Outgoing AI provider API requests.
+ *
+ * @package B2B_Content_Generator
+ */
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -11,7 +17,7 @@ class B2BCG_API_Handler {
 	/**
 	 * Send a prompt to the configured provider and return parsed JSON content.
 	 *
-	 * @param  array $prompt  { system: string, user: string }
+	 * @param  array $prompt  { system: string, user: string }.
 	 * @return array|WP_Error  Associative array of generated fields, or WP_Error.
 	 */
 	public static function generate( array $prompt ) {
@@ -45,103 +51,154 @@ class B2BCG_API_Handler {
 	// Provider implementations
 	// -------------------------------------------------------------------------
 
+	/**
+	 * Call the OpenAI Chat Completions API.
+	 *
+	 * @param  array  $prompt { system: string, user: string }.
+	 * @param  string $key    API key.
+	 * @return array|WP_Error
+	 */
 	private static function call_openai( array $prompt, string $key ) {
-		$body = [
-			'model'       => 'gpt-4o',
-			'temperature' => 0.5,
-			'messages'    => [
-				[ 'role' => 'system', 'content' => $prompt['system'] ],
-				[ 'role' => 'user',   'content' => $prompt['user'] ],
-			],
-			'response_format' => [ 'type' => 'json_object' ],
-		];
+		$body = array(
+			'model'           => 'gpt-4o',
+			'temperature'     => 0.5,
+			'messages'        => array(
+				array(
+					'role'    => 'system',
+					'content' => $prompt['system'],
+				),
+				array(
+					'role'    => 'user',
+					'content' => $prompt['user'],
+				),
+			),
+			'response_format' => array( 'type' => 'json_object' ),
+		);
 
 		$response = self::post(
 			'https://api.openai.com/v1/chat/completions',
 			$body,
-			[ 'Authorization' => 'Bearer ' . $key ]
+			array( 'Authorization' => 'Bearer ' . $key )
 		);
 
-		if ( is_wp_error( $response ) ) return $response;
+		if ( is_wp_error( $response ) ) {
+			return $response;
+		}
 
 		$content = $response['choices'][0]['message']['content'] ?? '';
 		return self::parse_json( $content );
 	}
 
+	/**
+	 * Call the Anthropic Messages API.
+	 *
+	 * @param  array  $prompt { system: string, user: string }.
+	 * @param  string $key    API key.
+	 * @return array|WP_Error
+	 */
 	private static function call_claude( array $prompt, string $key ) {
-		$body = [
+		$body = array(
 			'model'      => 'claude-opus-4-5',
 			'max_tokens' => 1500,
 			'system'     => $prompt['system'],
-			'messages'   => [
-				[ 'role' => 'user', 'content' => $prompt['user'] ],
-			],
-		];
+			'messages'   => array(
+				array(
+					'role'    => 'user',
+					'content' => $prompt['user'],
+				),
+			),
+		);
 
 		$response = self::post(
 			'https://api.anthropic.com/v1/messages',
 			$body,
-			[
+			array(
 				'x-api-key'         => $key,
 				'anthropic-version' => '2023-06-01',
-			]
+			)
 		);
 
-		if ( is_wp_error( $response ) ) return $response;
+		if ( is_wp_error( $response ) ) {
+			return $response;
+		}
 
 		$content = $response['content'][0]['text'] ?? '';
 		return self::parse_json( $content );
 	}
 
+	/**
+	 * Call the Google Gemini generateContent API.
+	 *
+	 * @param  array  $prompt { system: string, user: string }.
+	 * @param  string $key    API key.
+	 * @return array|WP_Error
+	 */
 	private static function call_gemini( array $prompt, string $key ) {
 		$combined = $prompt['system'] . "\n\n" . $prompt['user'];
 
-		$body = [
-			'contents' => [
-				[
-					'parts' => [
-						[ 'text' => $combined ],
-					],
-				],
-			],
-			'generationConfig' => [
-				'temperature'     => 0.5,
+		$body = array(
+			'contents'         => array(
+				array(
+					'parts' => array(
+						array( 'text' => $combined ),
+					),
+				),
+			),
+			'generationConfig' => array(
+				'temperature'      => 0.5,
 				'responseMimeType' => 'application/json',
-			],
-		];
+			),
+		);
 
 		$url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-pro:generateContent?key=' . $key;
 
-		$response = self::post( $url, $body, [] );
+		$response = self::post( $url, $body, array() );
 
-		if ( is_wp_error( $response ) ) return $response;
+		if ( is_wp_error( $response ) ) {
+			return $response;
+		}
 
 		$content = $response['candidates'][0]['content']['parts'][0]['text'] ?? '';
 		return self::parse_json( $content );
 	}
 
+	/**
+	 * Call the OpenRouter chat completions API.
+	 *
+	 * @param  array  $prompt { system: string, user: string }.
+	 * @param  string $key    API key.
+	 * @return array|WP_Error
+	 */
 	private static function call_openrouter( array $prompt, string $key ) {
 		$model = B2BCG_Settings::get( 'openrouter_model', 'openai/gpt-4o' );
 
-		$body = [
+		$body = array(
 			'model'    => sanitize_text_field( $model ),
-			'messages' => [
-				[ 'role' => 'system', 'content' => $prompt['system'] ],
-				[ 'role' => 'user',   'content' => $prompt['user'] ],
-			],
-		];
+			'messages' => array(
+				array(
+					'role'    => 'system',
+					'content' => $prompt['system'],
+				),
+				array(
+					'role'    => 'user',
+					'content' => $prompt['user'],
+				),
+			),
+		);
 
 		$response = self::post(
 			'https://openrouter.ai/api/v1/chat/completions',
 			$body,
-			[
+			array(
 				'Authorization' => 'Bearer ' . $key,
 				'HTTP-Referer'  => get_site_url(),
 				'X-Title'       => get_bloginfo( 'name' ),
-			]
+			)
 		);
 
-		if ( is_wp_error( $response ) ) return $response;
+		if ( is_wp_error( $response ) ) {
+			return $response;
+		}
 
 		$content = $response['choices'][0]['message']['content'] ?? '';
 		return self::parse_json( $content );
@@ -154,19 +211,25 @@ class B2BCG_API_Handler {
 	/**
 	 * Perform a POST request via wp_remote_post.
 	 *
+	 * @param  string $url           Request URL.
+	 * @param  array  $body          Request body, JSON-encoded before sending.
+	 * @param  array  $extra_headers Provider-specific headers merged with the JSON content type.
 	 * @return array|WP_Error  Decoded JSON body or WP_Error.
 	 */
 	private static function post( string $url, array $body, array $extra_headers ) {
 		$headers = array_merge(
-			[ 'Content-Type' => 'application/json' ],
+			array( 'Content-Type' => 'application/json' ),
 			$extra_headers
 		);
 
-		$response = wp_remote_post( $url, [
-			'headers' => $headers,
-			'body'    => wp_json_encode( $body ),
-			'timeout' => 60,
-		] );
+		$response = wp_remote_post(
+			$url,
+			array(
+				'headers' => $headers,
+				'body'    => wp_json_encode( $body ),
+				'timeout' => 60,
+			)
+		);
 
 		if ( is_wp_error( $response ) ) {
 			return $response;
@@ -176,7 +239,7 @@ class B2BCG_API_Handler {
 		$raw  = wp_remote_retrieve_body( $response );
 		$json = json_decode( $raw, true );
 
-		if ( $code !== 200 ) {
+		if ( 200 !== $code ) {
 			$message = $json['error']['message'] ?? $json['message'] ?? __( 'Unknown API error.', 'b2b-content-gen' );
 			return new WP_Error( 'api_error_' . $code, esc_html( $message ) );
 		}
@@ -187,6 +250,7 @@ class B2BCG_API_Handler {
 	/**
 	 * Strip any accidental markdown fences and decode JSON.
 	 *
+	 * @param  string $raw Raw response body from the AI provider.
 	 * @return array|WP_Error
 	 */
 	private static function parse_json( string $raw ) {
